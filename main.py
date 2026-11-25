@@ -19,3 +19,17 @@ with sqlite3.connect(DB_PATH) as con:
     con.execute("CREATE TABLE IF NOT EXISTS gear (id INTEGER PRIMARY KEY, name TEXT NOT NULL, category TEXT NOT NULL, value INTEGER NOT NULL)")
     if con.execute("SELECT COUNT(*) FROM gear").fetchone()[0] == 0:
         con.executemany("INSERT INTO gear (name, category, value) VALUES (?, ?, ?)", INITIAL_GEAR)
+
+with sqlite3.connect(DB_PATH) as con:
+    print("Все записи:")
+    for row in con.execute("SELECT * FROM gear ORDER BY id"):
+        print(row)
+    print("Палатки:")
+    for row in con.execute("SELECT * FROM gear WHERE category = ?", ("Палатка",)):
+        print(row)
+    print("Снаряжение тяжелее 1000 г:")
+    for row in con.execute("SELECT * FROM gear WHERE value > ?", (1000,)):
+        print(row)
+    print("Сортировка по массе:")
+    for row in con.execute("SELECT * FROM gear ORDER BY value ASC, id ASC"):
+        print(row)
