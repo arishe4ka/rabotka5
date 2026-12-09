@@ -42,4 +42,4 @@ git remote add origin https://github.com/YOUR_LOGIN/sqlite-intro-v05.git
 git push -u origin main
 ```
 
-По условию достаточно основной ветки `main` и трёх коммитов по этапам работы.
+
